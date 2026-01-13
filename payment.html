@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koinder Global | Payment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --koinder-purple: #7c3aed;
+      --koinder-green: #a3e635;
+      --koinder-bg: #070712;
+      --koinder-bg-image: url("https://picsum.photos/seed/koinder-global-background/1920/1080");
+      --koinder-overlay-top: rgba(5, 5, 12, 0.56);
+      --koinder-overlay-mid: rgba(7, 7, 18, 0.68);
+      --koinder-overlay-bot: rgba(5, 5, 12, 0.60);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.06);
+      --koinder-glass-border: rgba(255, 255, 255, 0.10);
+    }
+
+    [data-theme="light"] {
+      --koinder-bg: #f6f7fb;
+      --koinder-overlay-top: rgba(255, 255, 255, 0.70);
+      --koinder-overlay-mid: rgba(246, 247, 251, 0.82);
+      --koinder-overlay-bot: rgba(255, 255, 255, 0.72);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.78);
+      --koinder-glass-border: rgba(17, 24, 39, 0.10);
+    }
+
+    body {
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.22), transparent 55%),
+        radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.12), transparent 60%),
+        linear-gradient(180deg, #05050c 0%, #070712 40%, #05050c 100%);
+      color: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    [data-theme="light"] body {
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.10), transparent 55%),
+        radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.10), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #f6f7fb 45%, #ffffff 100%);
+      color: #111827;
+    }
+
+    [data-theme="light"] .text-white-50 { color: rgba(17, 24, 39, 0.65) !important; }
+    [data-theme="light"] .text-white { color: #111827 !important; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, var(--koinder-overlay-top) 0%, var(--koinder-overlay-mid) 45%, var(--koinder-overlay-bot) 100%),
+        var(--koinder-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      filter: saturate(1.15) contrast(1.08) brightness(1.04);
+    }
+
+    [data-theme="light"] body::before {
+      filter: saturate(1.05) contrast(1.04) brightness(1.00);
+    }
+
+    .glass {
+      background: var(--koinder-glass-bg);
+      border: 1px solid var(--koinder-glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    [data-theme="light"] .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+      border: 1px solid rgba(17, 24, 39, 0.10);
+      box-shadow: 0 30px 80px rgba(17, 24, 39, 0.10);
+    }
+
+    .btn-koinder {
+      background: linear-gradient(90deg, var(--koinder-purple), #5b21b6);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.18);
+    }
+    .btn-koinder:hover {
+      filter: brightness(1.05);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    [data-theme="light"] .theme-toggle {
+      border-color: rgba(17, 24, 39, 0.18);
+      background: rgba(255, 255, 255, 0.75);
+      color: #111827;
+    }
+
+    .field {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #fff !important;
+    }
+
+    .field:focus {
+      border-color: rgba(163, 230, 53, 0.55) !important;
+      box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15) !important;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.65), transparent);
+      opacity: 0.9;
+    }
+
+    .nav-glass {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+      background: rgba(3, 3, 10, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    [data-theme="light"] .nav-glass {
+      background: rgba(255, 255, 255, 0.65);
+      border-bottom-color: rgba(17, 24, 39, 0.10);
+    }
+
+    .brand {
+      letter-spacing: -0.02em;
+    }
+
+    .nav-inner {
+      gap: 14px;
+    }
+
+    .nav-links {
+      gap: 14px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    [data-theme="light"] .nav-links {
+      border-color: rgba(17, 24, 39, 0.10);
+      background: rgba(255, 255, 255, 0.70);
+    }
+
+    .nav-link-kg {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-link-kg::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--koinder-purple), var(--koinder-green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms ease;
+      opacity: 0.9;
+    }
+
+    .nav-link-kg:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-kg:hover::after {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .nav-link-kg:hover {
+      background: rgba(17, 24, 39, 0.06);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-glass reveal is-visible" data-reveal>
+    <nav class="container d-flex align-items-center justify-content-between flex-wrap nav-inner">
+      <a href="https://www.koinder.com.ng" class="text-decoration-none" rel="noopener noreferrer">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle" style="width: 12px; height: 12px; background: var(--koinder-green);"></div>
+          <div class="fw-semibold text-white brand">Koinder Global</div>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeToggle" class="btn theme-toggle px-3 py-2 rounded-3">Light mode</button>
+        <div class="d-flex align-items-center nav-links">
+          <a href="./index.html#programs" class="text-white-50 text-decoration-none nav-link-kg">Programs</a>
+          <a href="./index.html#contact" class="text-white-50 text-decoration-none nav-link-kg">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-7">
+        <div class="glass-soft rounded-4 p-4 p-md-5 reveal" data-reveal>
+          <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+            <div>
+              <div class="text-white-50">Step 1 of 2</div>
+              <h1 class="h2 fw-bold mb-1">Make Payment</h1>
+              <div class="text-white-50">Pay for your training first, then use your Payment Code to complete registration.</div>
+            </div>
+            <div class="text-md-end">
+              <div class="text-white-50">Amount</div>
+              <div class="fw-semibold fs-4" id="paymentAmount">₦350,000</div>
+            </div>
+          </div>
+
+          <div class="divider my-4"></div>
+
+          <div class="mb-3">
+            <div class="text-white-50">Selected course</div>
+            <div class="fw-semibold fs-5" id="paymentCourseTitle">Select a course</div>
+          </div>
+
+          <form id="paymentForm" class="row g-3" novalidate>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Email</label>
+              <input name="email" type="email" class="form-control field rounded-3" placeholder="you@example.com" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Phone</label>
+              <input name="phone" type="tel" class="form-control field rounded-3" placeholder="+234…" required />
+            </div>
+
+            <div class="col-12">
+              <div class="glass rounded-4 p-3">
+                <div class="fw-semibold">Choose payment option</div>
+                <div class="text-white-50 mt-1">Select how you want to pay. Your Payment Code will be issued after payment is confirmed.</div>
+
+                <div class="row g-2 mt-2">
+                  <div class="col-12 col-md-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="paymentMethod" id="pmGateway" value="gateway" checked>
+                      <label class="form-check-label" for="pmGateway">Card / Gateway</label>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="paymentMethod" id="pmTransfer" value="bank_transfer">
+                      <label class="form-check-label" for="pmTransfer">Local Bank Transfer</label>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="paymentMethod" id="pmOther" value="other">
+                      <label class="form-check-label" for="pmOther">Other</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div id="gatewaySection" class="glass rounded-4 p-3">
+                <div class="fw-semibold">Card / Gateway payment</div>
+                <div class="text-white-50 mt-1">When backend is connected, you’ll be redirected to Paystack/Flutterwave and we’ll confirm automatically.</div>
+                <div class="text-white-50 mt-1">Accepted cards: <span class="fw-semibold">Verve</span>, <span class="fw-semibold">Visa</span>, <span class="fw-semibold">MasterCard</span></div>
+
+                <div class="row g-3 mt-1">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label text-white-50">Gateway</label>
+                    <select name="gateway" class="form-select field rounded-3">
+                      <option value="paystack" selected>Paystack</option>
+                      <option value="flutterwave">Flutterwave</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label text-white-50">Payment reference (if already paid)</label>
+                    <input name="gatewayReference" type="text" class="form-control field rounded-3" placeholder="e.g. paystack reference" />
+                  </div>
+                </div>
+
+                <div class="divider my-3"></div>
+
+                <div class="fw-semibold">Pay with ATM / Virtual Card</div>
+                <div class="text-white-50 mt-1">Enter your card details to proceed. (Card details are not processed until the backend gateway flow is connected.)</div>
+
+                <div class="row g-3 mt-1">
+                  <div class="col-12">
+                    <label class="form-label text-white-50">Cardholder name</label>
+                    <input name="cardHolderName" type="text" class="form-control field rounded-3" placeholder="Name on card" autocomplete="cc-name" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label text-white-50">Card number</label>
+                    <input name="cardNumber" type="text" class="form-control field rounded-3" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label text-white-50">Expiry (MM/YY)</label>
+                    <input name="cardExpiry" type="text" class="form-control field rounded-3" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label text-white-50">CVV</label>
+                    <input name="cardCvv" type="password" class="form-control field rounded-3" placeholder="***" inputmode="numeric" autocomplete="cc-csc" />
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <button id="gatewayPayBtn" type="button" class="btn btn-koinder px-4 py-2 rounded-3">Pay with gateway</button>
+                  <button id="markPaidBtn" type="button" class="btn btn-outline-light px-4 py-2 rounded-3">I already paid</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div id="bankTransferSection" class="glass rounded-4 p-3" style="display:none;">
+                <div class="fw-semibold">Local Bank Transfer</div>
+                <div class="text-white-50 mt-1">Transfer to the account below and provide your transfer reference. After backend confirmation, your Payment Code will be issued.</div>
+
+                <div class="row g-3 mt-1">
+                  <div class="col-12 col-md-6">
+                    <div class="text-white-50">Bank</div>
+                    <div class="fw-semibold">PROVIDUS Bank</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="text-white-50">Account Number</div>
+                    <div class="fw-semibold">1305307319</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="text-white-50">Account Name</div>
+                    <div class="fw-semibold">Koinder Global Ltd</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="text-white-50">Amount</div>
+                    <div class="fw-semibold">₦350,000</div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                  <div class="col-12">
+                    <label class="form-label text-white-50">Transfer reference / Payment reference</label>
+                    <input name="reference" type="text" class="form-control field rounded-3" placeholder="e.g. Bank transfer narration or gateway reference" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div id="otherPaymentSection" class="glass rounded-4 p-3" style="display:none;">
+                <div class="fw-semibold">Other payment option</div>
+                <div class="text-white-50 mt-1">If you used another payment method, enter the reference/details below for confirmation.</div>
+
+                <div class="row g-3 mt-1">
+                  <div class="col-12">
+                    <label class="form-label text-white-50">Payment details</label>
+                    <input name="otherDetails" type="text" class="form-control field rounded-3" placeholder="e.g. POS, USSD code, teller number" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div id="paymentStatus" class="text-white-50"></div>
+              <button id="confirmPaymentBtn" class="btn btn-koinder px-4 py-2 rounded-3" type="submit">Confirm payment & get code</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="glass-soft rounded-4 p-4 p-md-5 reveal" data-reveal>
+          <div class="text-white-50">Step 2 of 2</div>
+          <div class="fw-semibold fs-5">Complete registration with your Payment Code</div>
+          <div class="divider my-3"></div>
+
+          <div class="text-white-50">Your Payment Code</div>
+          <div class="fw-semibold fs-4" id="paymentCodeDisplay">—</div>
+          <div class="text-white-50 mt-2">Keep this code safe. You’ll enter it on the registration page.</div>
+
+          <div class="divider my-4"></div>
+
+          <button id="continueToRegisterBtn" class="btn btn-outline-light w-100 px-4 py-2 rounded-3" type="button" disabled>Continue to registration</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

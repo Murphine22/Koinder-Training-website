@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koinder Global | Vocational Training</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --koinder-purple: #7c3aed;
+      --koinder-green: #a3e635;
+      --koinder-bg: #070712;
+      --koinder-bg-image: url("https://picsum.photos/seed/koinder-global-background/1920/1080");
+      --koinder-overlay-top: rgba(5, 5, 12, 0.56);
+      --koinder-overlay-mid: rgba(7, 7, 18, 0.68);
+      --koinder-overlay-bot: rgba(5, 5, 12, 0.60);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.06);
+      --koinder-glass-border: rgba(255, 255, 255, 0.10);
+    }
+
+    [data-theme="light"] {
+      --koinder-bg: #f6f7fb;
+      --koinder-overlay-top: rgba(255, 255, 255, 0.70);
+      --koinder-overlay-mid: rgba(246, 247, 251, 0.82);
+      --koinder-overlay-bot: rgba(255, 255, 255, 0.72);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.78);
+      --koinder-glass-border: rgba(17, 24, 39, 0.10);
+    }
+
+    body {
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.22), transparent 55%),
+        radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.12), transparent 60%),
+        linear-gradient(180deg, #05050c 0%, #070712 40%, #05050c 100%);
+      color: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    [data-theme="light"] body {
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.10), transparent 55%),
+        radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.10), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #f6f7fb 45%, #ffffff 100%);
+      color: #111827;
+    }
+
+    [data-theme="light"] .text-white-50 { color: rgba(17, 24, 39, 0.65) !important; }
+    [data-theme="light"] .text-white { color: #111827 !important; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, var(--koinder-overlay-top) 0%, var(--koinder-overlay-mid) 45%, var(--koinder-overlay-bot) 100%),
+        var(--koinder-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      filter: saturate(1.15) contrast(1.08) brightness(1.04);
+    }
+
+    [data-theme="light"] body::before {
+      filter: saturate(1.05) contrast(1.04) brightness(1.00);
+    }
+
+    .glass {
+      background: var(--koinder-glass-bg);
+      border: 1px solid var(--koinder-glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    [data-theme="light"] .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+      border: 1px solid rgba(17, 24, 39, 0.10);
+      box-shadow: 0 30px 80px rgba(17, 24, 39, 0.10);
+    }
+
+    .btn-koinder {
+      background: linear-gradient(90deg, var(--koinder-purple), #5b21b6);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.18);
+    }
+    .btn-koinder:hover {
+      filter: brightness(1.05);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .badge-koinder {
+      background: rgba(163, 230, 53, 0.14);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      color: #eaffc2;
+    }
+
+    .link-koinder { color: #d8b4fe; }
+    .link-koinder:hover { color: #a3e635; }
+
+    [data-theme="light"] .link-koinder { color: #6d28d9; }
+    [data-theme="light"] .link-koinder:hover { color: #65a30d; }
+
+    [data-theme="light"] .btn-outline-light {
+      color: #111827;
+      border-color: rgba(17, 24, 39, 0.22);
+    }
+    [data-theme="light"] .btn-outline-light:hover {
+      background: rgba(17, 24, 39, 0.06);
+      color: #111827;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.65), transparent);
+      opacity: 0.9;
+    }
+
+    .nav-glass {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+      background: rgba(3, 3, 10, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    [data-theme="light"] .nav-glass {
+      background: rgba(255, 255, 255, 0.65);
+      border-bottom-color: rgba(17, 24, 39, 0.10);
+    }
+
+    .brand {
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      filter: brightness(1.05);
+    }
+
+    .nav-inner {
+      gap: 14px;
+    }
+
+    .nav-links {
+      gap: 14px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    [data-theme="light"] .nav-links {
+      border-color: rgba(17, 24, 39, 0.10);
+      background: rgba(255, 255, 255, 0.70);
+    }
+
+    .nav-link-kg {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-link-kg::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--koinder-purple), var(--koinder-green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms ease;
+      opacity: 0.9;
+    }
+
+    .nav-link-kg:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-kg:hover::after {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .nav-link-kg:hover {
+      background: rgba(17, 24, 39, 0.06);
+    }
+
+    .footer-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .footer-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    [data-theme="light"] .footer-card {
+      background: rgba(255, 255, 255, 0.70);
+      border-color: rgba(17, 24, 39, 0.10);
+    }
+
+    .hero-title {
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff 0%, #d8b4fe 40%, #a3e635 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .hero-title {
+      background: linear-gradient(90deg, #111827 0%, #6d28d9 45%, #65a30d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .course-item button.course-toggle {
+      width: 100%;
+      text-align: left;
+    }
+
+    .course-item {
+      height: 100%;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .course-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(163, 230, 53, 0.25);
+    }
+
+    .course-item:focus-within {
+      border-color: rgba(124, 58, 237, 0.55);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18), 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .course-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-toggle::after {
+      content: "▾";
+      font-size: 14px;
+      opacity: 0.7;
+      transform: translateY(1px);
+      transition: transform 160ms ease;
+    }
+
+    .course-item .course-toggle[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+
+    .course-panel {
+      display: none;
+    }
+
+    .course-panel.open {
+      display: block;
+    }
+
+    .course-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .field {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #fff !important;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .field::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .field:focus {
+      border-color: rgba(163, 230, 53, 0.55) !important;
+      box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15) !important;
+    }
+
+    .contact-card {
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124, 58, 237, 0.45);
+    }
+
+    .theme-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    [data-theme="light"] .theme-toggle {
+      border-color: rgba(17, 24, 39, 0.18);
+      background: rgba(255, 255, 255, 0.75);
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-glass">
+    <nav class="container d-flex align-items-center justify-content-between flex-wrap nav-inner">
+      <a href="https://www.koinder.com.ng" class="text-decoration-none" rel="noopener noreferrer">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle" style="width: 12px; height: 12px; background: var(--koinder-green);"></div>
+          <div class="fw-semibold brand">Koinder Global</div>
+        </div>
+      </a>
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center flex-wrap nav-links">
+          <a class="text-white-50 text-decoration-none nav-link-kg" href="#programs">Programs</a>
+          <a class="text-white-50 text-decoration-none nav-link-kg" href="#contact">Contact</a>
+        </div>
+        <button id="themeToggle" class="btn theme-toggle px-3 py-2 rounded-3">Light mode</button>
+        <button id="headerRegisterBtn" class="btn btn-koinder px-3 py-2 rounded-3">Register now</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="container pb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <div class="mb-3 reveal" data-reveal>
+            <span class="badge rounded-pill badge-koinder px-3 py-2">Vocational Skills Training</span>
+          </div>
+          <h1 class="display-5 fw-bold mb-3 hero-title reveal" data-reveal>
+            Build job-ready skills with Koinder Global
+          </h1>
+          <p class="text-white-50 fs-5 mb-4 reveal" data-reveal>
+            Explore our hands-on training programs and register in minutes. Courses are designed to be practical, engaging, and career-focused.
+          </p>
+
+          <div class="glass-soft rounded-4 p-4 mb-4 reveal" data-reveal>
+            <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-between">
+              <div>
+                <div class="text-white-50">Training starts</div>
+                <div class="fw-semibold fs-4" id="trainingStartDate">Monday next week</div>
+              </div>
+              <div>
+                <div class="text-white-50">Course fees</div>
+                <div class="fw-semibold fs-4">₦150,000 – ₦350,000</div>
+              </div>
+              <div class="text-md-end">
+                <button id="heroRegisterBtn" class="btn btn-koinder px-4 py-2 rounded-3 fw-semibold">Proceed to payment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 flex-wrap reveal" data-reveal>
+            <a href="#programs" class="btn btn-outline-light px-4 py-2 rounded-3">View programs</a>
+            <a href="#contact" class="btn btn-outline-light px-4 py-2 rounded-3">Ask a question</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="glass-soft rounded-4 p-4 reveal" data-reveal>
+            <div class="mb-2 text-white-50">Why Koinder Global</div>
+            <div class="divider my-3"></div>
+            <div class="d-grid gap-3">
+              <div class="d-flex gap-3">
+                <div class="rounded-3" style="width: 10px; background: var(--koinder-purple);"></div>
+                <div>
+                  <div class="fw-semibold">Interactive learning</div>
+                  <div class="text-white-50">Clear program details + fast registration flow.</div>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <div class="rounded-3" style="width: 10px; background: var(--koinder-green);"></div>
+                <div>
+                  <div class="fw-semibold">Career-focused</div>
+                  <div class="text-white-50">Practical skills training designed for real-world work.</div>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <div class="rounded-3" style="width: 10px; background: #d8b4fe;"></div>
+                <div>
+                  <div class="fw-semibold">Mobile-first design</div>
+                  <div class="text-white-50">Looks great and works smoothly on all devices.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="container py-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="h1 fw-bold mb-2 reveal" data-reveal>Training Programs</h2>
+          <p class="text-white-50 mb-0">Click any course title to view the session dates and register.</p>
+        </div>
+      </div>
+
+      <div id="coursesContainer" class="row g-3 align-items-stretch"></div>
+
+      <div class="text-white-50 mt-4">
+        Lecture times are intentionally not displayed.
+      </div>
+    </section>
+
+    <section id="contact" class="container py-5">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="h1 fw-bold mb-2 reveal" data-reveal>Contact</h2>
+          <p class="text-white-50 mb-0">Questions about programs, registration, or schedules? Send a message and we’ll respond.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="d-grid gap-3">
+            <div class="glass rounded-4 p-4 contact-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="rounded-3" style="width: 40px; height: 40px; display: grid; place-items: center; background: rgba(124, 58, 237, 0.18); border: 1px solid rgba(124, 58, 237, 0.35);">
+                  <span class="fw-bold">A</span>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="text-white-50">Office Address</div>
+                  <div class="fw-semibold">Block 2, No 2, Laﬁagi Street, Area 2, Abuja, Nigeria</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-4 p-4 contact-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="rounded-3" style="width: 40px; height: 40px; display: grid; place-items: center; background: rgba(163, 230, 53, 0.14); border: 1px solid rgba(163, 230, 53, 0.35);">
+                  <span class="fw-bold">P</span>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="text-white-50">Phone</div>
+                  <div class="fw-semibold" id="contactPhone">+234 905 125 4240</div>
+                  <div class="mt-3">
+                    <a class="btn btn-outline-light px-3 py-2 rounded-3" href="tel:+2349051254240">Call now</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-4 p-4 contact-card">
+              <div class="d-flex align-items-start gap-3">
+                <div class="rounded-3" style="width: 40px; height: 40px; display: grid; place-items: center; background: rgba(216, 180, 254, 0.14); border: 1px solid rgba(216, 180, 254, 0.35);">
+                  <span class="fw-bold">E</span>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="text-white-50">Email</div>
+                  <a class="fw-semibold link-koinder text-decoration-none" href="mailto:admin@koinder.com.ng">admin@koinder.com.ng</a>
+                  <div class="mt-3">
+                    <a class="btn btn-koinder px-3 py-2 rounded-3" href="mailto:admin@koinder.com.ng">Send email</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="glass rounded-4 p-4 p-md-5">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+              <div>
+                <h3 class="h4 fw-semibold mb-1">Send an inquiry</h3>
+                <div class="text-white-50">We’ll respond via email.</div>
+              </div>
+              <div class="text-white-50">Fast response</div>
+            </div>
+
+            <form id="contactForm" class="row g-3" novalidate>
+              <div class="col-12 col-md-6">
+                <label class="form-label text-white-50">Full Name</label>
+                <input name="name" type="text" class="form-control field rounded-3" placeholder="Your full name" required />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label text-white-50">Email</label>
+                <input name="email" type="email" class="form-control field rounded-3" placeholder="you@example.com" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label text-white-50">Message</label>
+                <textarea name="message" rows="5" class="form-control field rounded-3" placeholder="Tell us what you want to learn…" required></textarea>
+              </div>
+              <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div id="contactFormStatus" class="text-white-50"></div>
+                <button class="btn btn-koinder px-4 py-2 rounded-3" type="submit">Send message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container py-5 reveal" data-reveal>
+      <div class="divider mb-4"></div>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-5">
+          <div class="glass-soft p-4 footer-card">
+            <div class="fw-semibold">Koinder Global</div>
+            <div class="text-white-50 mt-2">Hands-on vocational training built for real-world skills and career outcomes.</div>
+
+            <div class="divider my-3"></div>
+
+            <div class="fw-semibold">Vision</div>
+            <div class="text-white-50 mt-2">To empower individuals with practical, job-ready skills and create pathways to sustainable livelihoods through world-class training.</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <div class="glass-soft p-4 footer-card">
+            <div class="fw-semibold">Quick links</div>
+            <div class="divider my-3"></div>
+            <div class="d-grid gap-2">
+              <a class="text-white-50 text-decoration-none nav-link-kg" href="#programs">Programs</a>
+              <a class="text-white-50 text-decoration-none nav-link-kg" href="#contact">Contact</a>
+              <a class="text-white-50 text-decoration-none nav-link-kg" href="payment.html">Payment</a>
+              <a class="text-white-50 text-decoration-none nav-link-kg" href="register.html">Registration</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="glass-soft p-4 footer-card">
+            <div class="fw-semibold">Contact</div>
+            <div class="divider my-3"></div>
+            <div class="text-white-50">Block 2, No 2, Laﬁagi Street, Area 2, Abuja, Nigeria</div>
+            <div class="text-white-50 mt-2"><a class="link-koinder text-decoration-none" href="tel:+2349051254240">+234 905 125 4240</a></div>
+            <div class="text-white-50 mt-2"><a class="link-koinder text-decoration-none" href="mailto:admin@koinder.com.ng">admin@koinder.com.ng</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider my-4"></div>
+
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div class="text-white-50">© <span id="year"></span> Koinder Global</div>
+        <div class="text-white-50">Built as a single-page training website</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koinder Global | Registration</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --koinder-purple: #7c3aed;
+      --koinder-green: #a3e635;
+      --koinder-bg: #070712;
+      --koinder-bg-image: url("https://picsum.photos/seed/koinder-global-background/1920/1080");
+      --koinder-overlay-top: rgba(5, 5, 12, 0.56);
+      --koinder-overlay-mid: rgba(7, 7, 18, 0.68);
+      --koinder-overlay-bot: rgba(5, 5, 12, 0.60);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.06);
+      --koinder-glass-border: rgba(255, 255, 255, 0.10);
+    }
+
+    [data-theme="light"] {
+      --koinder-bg: #f6f7fb;
+      --koinder-overlay-top: rgba(255, 255, 255, 0.70);
+      --koinder-overlay-mid: rgba(246, 247, 251, 0.82);
+      --koinder-overlay-bot: rgba(255, 255, 255, 0.72);
+      --koinder-glass-bg: rgba(255, 255, 255, 0.78);
+      --koinder-glass-border: rgba(17, 24, 39, 0.10);
+    }
+
+    body {
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.22), transparent 55%),
+                  radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.12), transparent 60%),
+                  linear-gradient(180deg, #05050c 0%, #070712 40%, #05050c 100%);
+      color: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    [data-theme="light"] body {
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124, 58, 237, 0.10), transparent 55%),
+        radial-gradient(900px 500px at 80% 40%, rgba(163, 230, 53, 0.10), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #f6f7fb 45%, #ffffff 100%);
+      color: #111827;
+    }
+
+    [data-theme="light"] .text-white-50 { color: rgba(17, 24, 39, 0.65) !important; }
+    [data-theme="light"] .text-white { color: #111827 !important; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, var(--koinder-overlay-top) 0%, var(--koinder-overlay-mid) 45%, var(--koinder-overlay-bot) 100%),
+        var(--koinder-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      filter: saturate(1.15) contrast(1.08) brightness(1.04);
+    }
+
+    [data-theme="light"] body::before {
+      filter: saturate(1.05) contrast(1.04) brightness(1.00);
+    }
+
+    .glass {
+      background: var(--koinder-glass-bg);
+      border: 1px solid var(--koinder-glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    [data-theme="light"] .glass-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+      border: 1px solid rgba(17, 24, 39, 0.10);
+      box-shadow: 0 30px 80px rgba(17, 24, 39, 0.10);
+    }
+
+    .btn-koinder {
+      background: linear-gradient(90deg, var(--koinder-purple), #5b21b6);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.18);
+    }
+    .btn-koinder:hover {
+      filter: brightness(1.05);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .nav-glass {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+      background: rgba(3, 3, 10, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    [data-theme="light"] .nav-glass {
+      background: rgba(255, 255, 255, 0.65);
+      border-bottom-color: rgba(17, 24, 39, 0.10);
+    }
+
+    .brand {
+      letter-spacing: -0.02em;
+    }
+
+    .nav-inner {
+      gap: 14px;
+    }
+
+    .nav-links {
+      gap: 14px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    [data-theme="light"] .nav-links {
+      border-color: rgba(17, 24, 39, 0.10);
+      background: rgba(255, 255, 255, 0.70);
+    }
+
+    .nav-link-kg {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-link-kg::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--koinder-purple), var(--koinder-green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms ease;
+      opacity: 0.9;
+    }
+
+    .nav-link-kg:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-kg:hover::after {
+      transform: scaleX(1);
+    }
+
+    [data-theme="light"] .nav-link-kg:hover {
+      background: rgba(17, 24, 39, 0.06);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    a.link-koinder { color: #d8b4fe; }
+    a.link-koinder:hover { color: #a3e635; }
+
+    [data-theme="light"] a.link-koinder { color: #6d28d9; }
+    [data-theme="light"] a.link-koinder:hover { color: #65a30d; }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.65), transparent);
+      opacity: 0.9;
+    }
+
+    .field {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #fff !important;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .field::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .field:focus {
+      border-color: rgba(163, 230, 53, 0.55) !important;
+      box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15) !important;
+    }
+
+    .panel {
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .theme-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    [data-theme="light"] .theme-toggle {
+      border-color: rgba(17, 24, 39, 0.18);
+      background: rgba(255, 255, 255, 0.75);
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-glass reveal is-visible" data-reveal>
+    <nav class="container d-flex align-items-center justify-content-between flex-wrap nav-inner">
+      <a href="https://www.koinder.com.ng" class="text-decoration-none" rel="noopener noreferrer">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle" style="width: 12px; height: 12px; background: var(--koinder-green);"></div>
+          <div class="fw-semibold text-white brand">Koinder Global</div>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeToggle" class="btn theme-toggle px-3 py-2 rounded-3">Light mode</button>
+        <div class="d-flex align-items-center nav-links">
+          <a href="./index.html#programs" class="text-white-50 text-decoration-none nav-link-kg">Programs</a>
+          <a href="./index.html#contact" class="text-white-50 text-decoration-none nav-link-kg">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-7">
+        <div class="glass-soft rounded-4 p-4 p-md-5 reveal" data-reveal>
+          <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+            <div>
+              <div class="text-white-50">Step 1 of 1</div>
+              <h1 class="h2 fw-bold mb-1">Register for Training</h1>
+              <div class="text-white-50">Fill the form and submit. Your registration will be sent securely.</div>
+            </div>
+            <div class="text-md-end">
+              <div class="text-white-50">Cost</div>
+              <div class="fw-semibold fs-4" id="registrationCostAmount">₦350,000</div>
+            </div>
+          </div>
+
+          <div class="divider my-4"></div>
+
+          <form id="registrationForm" class="row g-3" novalidate>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Full Name</label>
+              <input name="fullName" type="text" class="form-control field rounded-3" placeholder="Your full name" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Email</label>
+              <input name="email" type="email" class="form-control field rounded-3" placeholder="you@example.com" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Phone Number</label>
+              <input name="phone" type="tel" class="form-control field rounded-3" placeholder="e.g. +234…" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Desired Course</label>
+              <select id="desiredCourse" name="course" class="form-select field rounded-3" required>
+                <option value="" selected>Select a course</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Proficiency Level</label>
+              <select name="proficiency" class="form-select field rounded-3" required>
+                <option value="" selected>Select your level</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label text-white-50">Payment Code</label>
+              <input id="paymentCode" name="paymentCode" type="text" class="form-control field rounded-3" placeholder="e.g. KG-AB12-CD34" required />
+              <div class="text-white-50 mt-2">You’ll get this code after payment.</div>
+              <button id="goToPaymentBtn" type="button" class="btn btn-outline-light mt-2 px-3 py-2 rounded-3">Go to payment</button>
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white-50">Additional Notes (optional)</label>
+              <textarea name="notes" rows="4" class="form-control field rounded-3" placeholder="Any extra details…"></textarea>
+            </div>
+
+            <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div id="registrationStatus" class="text-white-50"></div>
+              <button class="btn btn-koinder px-4 py-2 rounded-3" type="submit">Submit registration</button>
+            </div>
+
+            <div class="col-12">
+              <div class="text-white-50">
+                Submitting will send your registration securely.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="glass-soft rounded-4 p-4 p-md-5 panel reveal" data-reveal>
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <div class="text-white-50">Your selection</div>
+              <div class="fw-semibold fs-5" id="coursePreviewTitle">Select a course</div>
+            </div>
+            <div class="text-md-end">
+              <div class="text-white-50">Starts</div>
+              <div class="fw-semibold" id="registrationStartDate">Monday next week</div>
+            </div>
+          </div>
+
+          <div class="divider my-3"></div>
+
+          <img id="coursePreviewImage" class="preview-img" alt="Course preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://picsum.photos/seed/koinder-training/900/700" />
+
+          <div class="divider my-4"></div>
+
+          <div class="d-grid gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="rounded-3" style="width: 10px; background: var(--koinder-green);"></div>
+              <div>
+                <div class="fw-semibold">Fast registration</div>
+                <div class="text-white-50">Your details are prepared and sent via email.</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div class="rounded-3" style="width: 10px; background: var(--koinder-purple);"></div>
+              <div>
+                <div class="fw-semibold">Practical, hands-on training</div>
+                <div class="text-white-50">Designed to help you build job-ready skills.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
